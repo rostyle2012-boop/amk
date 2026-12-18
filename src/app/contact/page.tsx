@@ -21,7 +21,8 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={<>Demandez votre <span className="text-brand">soumission</span>.</>}
         intro="Remplissez le formulaire ci-dessous : nous communiquerons avec vous rapidement pour discuter de votre projet."
-        image={img.plancher}
+        image={img.sdbPrincipale}
+        position="50% 40%"
       />
 
       <section className="py-20 sm:py-28">

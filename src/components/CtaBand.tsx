@@ -7,7 +7,7 @@ import { site, telHref } from "@/lib/site";
 export default function CtaBand() {
   return (
     <section className="relative isolate overflow-hidden bg-ink py-24 sm:py-32">
-      <Image src={img.sdbMiseANu} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-30" />
+      <Image src={img.cuisineComptoir} alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_40%] opacity-30" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-brand/40" />
       <div className="container-x flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
         <Reveal className="max-w-3xl">

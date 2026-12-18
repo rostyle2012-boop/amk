@@ -8,6 +8,8 @@ export type Service = {
   description: string;
   points: string[];
   image: string;
+  /** Position de cadrage de la photo (CSS object-position), ex. "50% 40%". */
+  focus?: string;
   icon: "house" | "renovation" | "commercial" | "management" | "tools" | "extension";
 };
 
@@ -20,7 +22,8 @@ export const services: Service[] = [
     description:
       "Nous réalisons votre projet de construction neuve de A à Z : coordination avec l'architecte ou le technologue, demande de permis, excavation, fondations, structure, enveloppe du bâtiment et finition intérieure.",
     points: ["Résidences unifamiliales et multilogements", "Coordination des plans et permis", "Structure, enveloppe et finition", "Suivi rigoureux de l'échéancier"],
-    image: img.escalier,
+    image: img.cuisineIlot,
+    focus: "50% 40%",
     icon: "house",
   },
   {
@@ -31,7 +34,8 @@ export const services: Service[] = [
     description:
       "Qu'il s'agisse d'une pièce ou de la maison entière, nous transformons vos espaces de vie avec des matériaux de qualité et une exécution soignée, en respectant votre quotidien pendant les travaux.",
     points: ["Cuisines et salles de bain", "Finition de sous-sol", "Rénovation majeure et mise aux normes", "Réparation après sinistre"],
-    image: img.cuisineShaker,
+    image: img.plancherBrique,
+    focus: "50% 30%",
     icon: "renovation",
   },
   {
@@ -42,7 +46,7 @@ export const services: Service[] = [
     description:
       "Nous planifions les travaux commerciaux pour limiter l'impact sur vos opérations : aménagement de locaux, réfection de bureaux, conformité au Code de construction et travaux en horaire adapté.",
     points: ["Aménagement de bureaux et commerces", "Travaux planifiés selon vos opérations", "Conformité et mise aux normes", "Coordination des corps de métier"],
-    image: img.commercialCloisons,
+    image: img.commercial,
     icon: "commercial",
   },
   {
@@ -53,7 +57,8 @@ export const services: Service[] = [
     description:
       "Notre équipe prend en charge la planification, l'estimation, l'approvisionnement et la coordination de tous les intervenants. Vous avez un seul interlocuteur et une vision claire de l'avancement.",
     points: ["Estimation détaillée et transparente", "Planification et échéancier", "Coordination des sous-traitants", "Suivi de chantier et reddition de comptes"],
-    image: img.commercialDemolition,
+    image: img.salleAManger,
+    focus: "50% 40%",
     icon: "management",
   },
   {
@@ -64,7 +69,8 @@ export const services: Service[] = [
     description:
       "Des finitions intérieures haut de gamme aux travaux d'enveloppe extérieure, nous assurons des réalisations durables, adaptées au climat québécois.",
     points: ["Finition intérieure et menuiserie", "Revêtement extérieur et toiture", "Portes, fenêtres et isolation", "Terrasses et aménagements extérieurs"],
-    image: img.plancher,
+    image: img.cuisineTerrasse,
+    focus: "50% 40%",
     icon: "tools",
   },
   {
@@ -75,44 +81,37 @@ export const services: Service[] = [
     description:
       "Agrandir plutôt que déménager : nous concevons et réalisons des agrandissements qui s'intègrent parfaitement à l'architecture existante, de l'analyse structurale à la finition.",
     points: ["Ajout d'étage et rallonge", "Garage et annexe", "Ouverture de murs porteurs", "Intégration architecturale"],
-    image: img.sdbMiseANu,
+    image: img.sousSol,
     icon: "extension",
   },
 ];
 
 export type Project = {
   title: string;
-  category: "Résidentiel" | "Multilogement" | "Commercial";
+  category: "Cuisines" | "Salles de bain" | "Espaces de vie" | "Escaliers et planchers";
   type: string;
   image: string;
 };
 
-/** Photos réelles de chantiers. Ajoutez la ville au titre pour le référencement (ex. « Cuisine — Blainville »). */
+/** Galerie — les 4 premiers projets apparaissent aussi sur la page d'accueil. */
 export const projects: Project[] = [
-  { title: "Escalier et planchers", category: "Résidentiel", type: "Finition intérieure", image: img.escalier },
-  { title: "Cuisine shaker blanche", category: "Résidentiel", type: "Cuisine", image: img.cuisineShaker },
-  { title: "Salle de bain — céramique et barre d'appui", category: "Multilogement", type: "Salle de bain", image: img.sdbFinition },
-  { title: "Aménagement d'un local commercial", category: "Commercial", type: "Cloisons et gypse", image: img.commercialCloisons },
-  { title: "Installation d'armoires de cuisine", category: "Résidentiel", type: "Cuisine", image: img.cuisineArmoires },
-  { title: "Plancher de bois franc", category: "Résidentiel", type: "Planchers", image: img.plancher },
-  { title: "Membrane d'étanchéité et céramique de plancher", category: "Multilogement", type: "Salle de bain", image: img.sdbMembrane },
-  { title: "Démolition et réaménagement commercial", category: "Commercial", type: "Démolition", image: img.commercialDemolition },
-  { title: "Baignoire autoportante", category: "Résidentiel", type: "Salle de bain", image: img.baignoire },
-  { title: "Pose de céramique murale", category: "Multilogement", type: "Salle de bain", image: img.sdbCeramique },
-  { title: "Ouverture des murs et mise aux normes", category: "Multilogement", type: "Démolition", image: img.sdbMiseANu },
-  { title: "Démolition d'une salle de bain", category: "Multilogement", type: "Avant travaux", image: img.sdbDemolition },
-];
-
-/** Étapes réelles d'une rénovation de salles de bain dans un immeuble multilogement. */
-export const projectSteps = [
-  { label: "Avant", title: "Démolition complète", text: "Retrait de la céramique, du gypse et de l'ancienne baignoire jusqu'à la structure.", image: img.sdbDemolition },
-  { label: "Étape 2", title: "Étanchéité", text: "Nouvelle baignoire et membrane d'étanchéité Schluter-Kerdi sur tous les murs.", image: img.sdbEtancheite },
-  { label: "Étape 3", title: "Pose de céramique", text: "Céramique murale de type métro, posée avec système de nivellement.", image: img.sdbCeramique },
-  { label: "Après", title: "Finition", text: "Joints, barre d'appui et accessoires : une salle de bain durable et facile d'entretien.", image: img.sdbFinition },
+  { title: "Aire ouverte lumineuse", category: "Espaces de vie", type: "Maison neuve", image: img.hero },
+  { title: "Cuisine avec îlot central", category: "Cuisines", type: "Maison neuve", image: img.cuisineIlot },
+  { title: "Douche vitrée et céramique effet marbre", category: "Salles de bain", type: "Maison neuve", image: img.sdbDouche },
+  { title: "Salle à manger baignée de lumière", category: "Espaces de vie", type: "Maison neuve", image: img.salleAManger },
+  { title: "Salle de bain principale", category: "Salles de bain", type: "Bain et douche", image: img.sdbPrincipale },
+  { title: "Escalier et planchers", category: "Escaliers et planchers", type: "Maison neuve", image: img.escalier },
+  { title: "Cuisine — comptoir et rangement", category: "Cuisines", type: "Maison neuve", image: img.cuisineComptoir },
+  { title: "Sous-sol aménagé", category: "Espaces de vie", type: "Finition de sous-sol", image: img.sousSol },
+  { title: "Escalier en bois", category: "Escaliers et planchers", type: "Finition intérieure", image: img.escalierBois },
+  { title: "Plancher et mur de brique", category: "Escaliers et planchers", type: "Rénovation", image: img.plancherBrique },
+  { title: "Cuisine ouverte sur la terrasse", category: "Cuisines", type: "Maison neuve", image: img.cuisineTerrasse },
+  { title: "Hall d'entrée et escalier", category: "Escaliers et planchers", type: "Maison neuve", image: img.hallEntree },
 ];
 
 /**
- * Comparateurs avant/après à curseur — à utiliser avec deux photos prises du MÊME angle.
+ * Comparatifs avant / après (curseur interactif) — affichés sur la page Réalisations
+ * seulement s'il y en a au moins un. Prenez les deux photos du même angle.
  * Exemple : { title: "Cuisine — Blainville", before: "/images/realisations/cuisine-avant.jpg", after: "/images/realisations/cuisine-apres.jpg" }
  */
 export const beforeAfter: { title: string; before: string; after: string }[] = [];

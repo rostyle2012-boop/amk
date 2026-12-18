@@ -29,7 +29,8 @@ export default function AProposPage() {
         eyebrow="À propos"
         title={<>Une entreprise bâtie sur la <span className="text-brand">confiance</span>.</>}
         intro={`${site.legalName} — entrepreneur général en construction et rénovation, au service des ${site.serviceArea}.`}
-        image={img.commercialDemolition}
+        image={img.hallEntree}
+        position="50% 40%"
       />
 
       <section className="py-24 sm:py-32">
@@ -50,7 +51,7 @@ export default function AProposPage() {
           </div>
           <Reveal className="relative">
             <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
-              <Image src={img.escalier} alt="Escalier et planchers réalisés par Groupe AMK" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+              <Image src={img.escalier} alt="Escalier avec barreaux noirs et planchers dans une maison neuve" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-2 bg-brand p-8 text-white sm:-left-8">
               <Shield className="h-8 w-8" />

@@ -16,11 +16,11 @@ export default function HomePage() {
       <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink pb-[60px] lg:pb-0">
         <Image
           src={img.hero}
-          alt="Escalier et planchers réalisés par Groupe AMK"
+          alt="Aire ouverte lumineuse d'une maison neuve : cuisine, salle à manger et escalier"
           fill
           priority
           sizes="100vw"
-          className="animate-kenburns -z-10 object-cover object-[50%_42%]"
+          className="animate-kenburns -z-10 object-cover object-[50%_40%]"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/20" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-transparent to-ink/50" />
@@ -82,7 +82,7 @@ export default function HomePage() {
           <Reveal className="relative">
             <div className="absolute -left-4 -top-4 h-2/3 w-2/3 border-2 border-brand sm:-left-6 sm:-top-6" />
             <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
-              <Image src={img.cuisineShaker} alt="Cuisine shaker blanche réalisée par Groupe AMK" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+              <Image src={img.cuisineComptoir} alt="Cuisine aux armoires bicolores avec comptoir blanc, dans une maison neuve" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_40%]" />
             </div>
             <div className="absolute -bottom-8 -right-2 max-w-[260px] bg-ink p-7 text-white shadow-2xl sm:-right-8">
               <Shield className="h-8 w-8 text-brand" />
@@ -127,7 +127,7 @@ export default function HomePage() {
             {services.map((s, i) => (
               <Reveal key={s.slug} delay={(i % 3) * 100} className="bg-ink">
                 <Link href={`/services#${s.slug}`} className="group relative flex h-full flex-col overflow-hidden p-6 sm:p-10">
-                  <Image src={s.image} alt="" fill sizes="(min-width:1024px) 33vw, 50vw" className="object-cover opacity-0 transition-all duration-700 group-hover:scale-105 group-hover:opacity-25" />
+                  <Image src={s.image} alt="" fill sizes="(min-width:1024px) 33vw, 50vw" style={s.focus ? { objectPosition: s.focus } : undefined} className="object-cover opacity-0 transition-all duration-700 group-hover:scale-105 group-hover:opacity-25" />
                   <span className="relative flex items-start justify-between">
                     <ServiceIcon name={s.icon} className="h-10 w-10 text-brand" />
                     <span className="font-display text-sm font-bold text-white/30">0{i + 1}</span>
@@ -156,7 +156,7 @@ export default function HomePage() {
             {projects.slice(0, 4).map((p, i) => (
               <Reveal key={p.title} delay={i * 80} className={`${i === 0 ? "sm:col-span-2 sm:row-span-2" : ""} ${i === 3 ? "sm:col-span-2" : ""}`}>
                 <Link href="/realisations" className="group relative block h-full overflow-hidden bg-graphite">
-                  <Image src={p.image} alt={`${p.title} — ${p.type}`} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
+                  <Image src={p.image} alt={`${p.title} — ${p.type}`} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_40%] transition-transform duration-[1.4s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
                   <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
                   <span className="absolute bottom-0 p-6">
                     <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/75">{p.category}</span>

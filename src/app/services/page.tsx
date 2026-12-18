@@ -23,7 +23,8 @@ export default function ServicesPage() {
         eyebrow="Nos services"
         title={<>Construire. Rénover.<br /><span className="text-brand">Transformer.</span></>}
         intro="Une offre complète d'entrepreneur général pour les projets résidentiels et commerciaux, menée par une équipe qui coordonne chaque étape."
-        image={img.commercialCloisons}
+        image={img.salleAManger}
+        position="50% 38%"
       />
 
       <nav aria-label="Services" className="sticky top-[68px] z-30 hidden border-b border-ink/10 bg-white/90 backdrop-blur lg:block">
@@ -42,7 +43,7 @@ export default function ServicesPage() {
             <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
               <Reveal className={`relative ${i % 2 ? "lg:order-2" : ""}`}>
                 <div className="relative aspect-[5/4] overflow-hidden bg-graphite">
-                  <Image src={s.image} alt={s.title} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+                  <Image src={s.image} alt={s.title} fill sizes="(min-width:1024px) 50vw, 100vw" style={s.focus ? { objectPosition: s.focus } : undefined} className="object-cover" />
                 </div>
                 <span className={`absolute -bottom-5 ${i % 2 ? "-left-3 sm:-left-5" : "-right-3 sm:-right-5"} grid h-20 w-20 place-items-center bg-brand text-white`}>
                   <ServiceIcon name={s.icon} className="h-9 w-9" />

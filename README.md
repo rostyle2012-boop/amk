@@ -30,7 +30,7 @@ Pour vérifier la version de production : `npm run build` puis `npm start`.
 |---|---|
 | Téléphone, courriel, licence RBQ, villes desservies, carte | `src/lib/site.ts` |
 | Photos (accueil, services, galerie) | `src/lib/images.ts` + vos fichiers dans `public/images/` |
-| Services, projets de la galerie, paires avant/après, étapes, valeurs | `src/lib/content.ts` |
+| Services, projets de la galerie, paires avant/après, valeurs | `src/lib/content.ts` |
 | Textes des pages | `src/app/<page>/page.tsx` |
 | Logo officiel (emblème + nom) | `src/components/LogoMark.tsx`, `src/components/Logo.tsx`, `src/app/icon.svg` |
 | Couleurs et polices | `src/app/globals.css` (bloc `@theme`) |
@@ -41,7 +41,9 @@ Pour vérifier la version de production : `npm run build` puis `npm start`.
 Le logo officiel (emblème « toit · AMK · fondation » + nom) est intégré au site : en-tête, pied de page, icône d'onglet (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) et image de partage sur Facebook/Google (`src/app/opengraph-image.png`). Les fichiers sources complets (SVG, PNG, réseaux sociaux) sont fournis séparément dans le kit de logo.
 
 ### Photos
-Les photos du site sont de vraies photos de chantiers, dans `public/images/realisations/` (redimensionnées, compressées, **métadonnées et position GPS retirées**).
+Les photos du site sont de vraies photos de projets terminés, dans `public/images/realisations/` (recadrées, retouchées — lumière, couleurs, lignes verticales —, compressées, **métadonnées et position GPS retirées**).
+
+**Conseils pour de meilleures photos** : photographiez les projets une fois terminés et nettoyés, de jour, toutes les lumières allumées, le téléphone tenu **droit** (pas penché vers le sol) à hauteur de poitrine, en mode 0,5× ou grand-angle, depuis un coin de la pièce. Retirez outils, boîtes et effets personnels, et évitez les reflets dans les miroirs. Pour vos projets vedettes, un photographe immobilier fait une énorme différence.
 Pour en ajouter : déposez le fichier JPG dans ce dossier, puis ajoutez une ligne dans `src/lib/images.ts` et dans la liste `projects` de `src/lib/content.ts`.
 Pour un comparateur avant/après à curseur, ajoutez deux photos prises **du même angle** dans `beforeAfter` (`src/lib/content.ts`) : la section s'affiche automatiquement.
 
@@ -108,7 +110,7 @@ src/
 ├── app/
 │   ├── page.tsx                      Accueil
 │   ├── services/page.tsx             Nos services
-│   ├── realisations/page.tsx         Galerie + avant/après
+│   ├── realisations/page.tsx         Galerie (+ avant/après si fourni)
 │   ├── a-propos/page.tsx             À propos
 │   ├── contact/page.tsx              Formulaire, coordonnées, carte
 │   ├── politique-de-confidentialite/ Loi 25
@@ -119,6 +121,6 @@ src/
 ├── components/                       Header, Footer, Gallery, BeforeAfter, ContactForm, Analytics…
 └── lib/
     ├── site.ts                       Coordonnées de l'entreprise
-    ├── content.ts                    Services, projets, étapes
+    ├── content.ts                    Services, projets, valeurs
     └── images.ts                     Photos
 ```

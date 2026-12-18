@@ -64,7 +64,7 @@ export default function Gallery({ projects }: { projects: Project[] }) {
                 alt={`${p.title} — ${p.type}`}
                 fill
                 sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
-                className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110"
+                className="object-cover object-[50%_40%] transition-transform duration-[1.4s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100" />
               <span className="absolute bottom-0 left-0 p-6">
