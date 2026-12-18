@@ -91,7 +91,7 @@ export type Project = {
 export const projects: Project[] = [
   { title: "Escalier et planchers", category: "Résidentiel", type: "Finition intérieure", image: img.escalier },
   { title: "Cuisine shaker blanche", category: "Résidentiel", type: "Cuisine", image: img.cuisineShaker },
-  { title: "Salle de bain — céramique et robinetterie", category: "Multilogement", type: "Salle de bain", image: img.sdbFinition },
+  { title: "Salle de bain — céramique et barre d'appui", category: "Multilogement", type: "Salle de bain", image: img.sdbFinition },
   { title: "Aménagement d'un local commercial", category: "Commercial", type: "Cloisons et gypse", image: img.commercialCloisons },
   { title: "Installation d'armoires de cuisine", category: "Résidentiel", type: "Cuisine", image: img.cuisineArmoires },
   { title: "Plancher de bois franc", category: "Résidentiel", type: "Planchers", image: img.plancher },
@@ -108,7 +108,7 @@ export const projectSteps = [
   { label: "Avant", title: "Démolition complète", text: "Retrait de la céramique, du gypse et de l'ancienne baignoire jusqu'à la structure.", image: img.sdbDemolition },
   { label: "Étape 2", title: "Étanchéité", text: "Nouvelle baignoire et membrane d'étanchéité Schluter-Kerdi sur tous les murs.", image: img.sdbEtancheite },
   { label: "Étape 3", title: "Pose de céramique", text: "Céramique murale de type métro, posée avec système de nivellement.", image: img.sdbCeramique },
-  { label: "Après", title: "Finition", text: "Joints, robinetterie et accessoires : une salle de bain durable et facile d'entretien.", image: img.sdbFinition },
+  { label: "Après", title: "Finition", text: "Joints, barre d'appui et accessoires : une salle de bain durable et facile d'entretien.", image: img.sdbFinition },
 ];
 
 /**
