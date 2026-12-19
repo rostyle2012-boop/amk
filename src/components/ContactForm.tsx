@@ -3,10 +3,27 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { projectTypes } from "@/lib/content";
-import { site } from "@/lib/site";
+import { site, telHref } from "@/lib/site";
 import { trackEvent } from "./Analytics";
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "sending" | "success" | "error" | "mailto";
+
+/** Courriel pré-rempli : solution de rechange tant que l'envoi automatique n'est pas configuré. */
+function buildMailto(d: Record<string, FormDataEntryValue>) {
+  const v = (k: string) => String(d[k] ?? "").trim();
+  const subject = `Demande de soumission — ${v("projectType") || "Projet"} — ${v("name")}`;
+  const lines = [
+    `Nom : ${v("name")}`,
+    `Téléphone : ${v("phone")}`,
+    `Courriel : ${v("email")}`,
+    ...(v("city") ? [`Ville des travaux : ${v("city")}`] : []),
+    `Type de projet : ${v("projectType")}`,
+    "",
+    "Description du projet :",
+    v("description").slice(0, 1000),
+  ];
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 const field =
   "peer w-full border-0 border-b-2 border-ink/15 bg-transparent px-0 pb-3 pt-6 text-base text-ink outline-none transition-colors placeholder:text-transparent focus:border-brand focus:ring-0";
@@ -16,6 +33,7 @@ const label =
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [mailto, setMailto] = useState("");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,6 +48,15 @@ export default function ContactForm() {
         body: JSON.stringify(data),
       });
       const json = await res.json().catch(() => ({}));
+      if (res.status === 503) {
+        // Envoi automatique pas encore configuré : on ouvre un courriel déjà rempli.
+        const href = buildMailto(data);
+        setMailto(href);
+        setStatus("mailto");
+        trackEvent("generate_lead", { project_type: data.projectType, method: "mailto" });
+        window.location.href = href;
+        return;
+      }
       if (!res.ok) throw new Error(json.error || "Erreur d'envoi");
       setStatus("success");
       form.reset();
@@ -104,6 +131,19 @@ export default function ContactForm() {
           <Link href="/politique-de-confidentialite" className="underline">politique de confidentialité</Link>. *
         </span>
       </label>
+
+      {status === "mailto" && (
+        <div role="status" className="border-l-4 border-brand bg-bone p-6 text-ink">
+          <p className="font-bold">Dernière étape : envoyez le courriel.</p>
+          <p className="mt-2 text-sm text-ink/70">
+            Votre application de courriel s&apos;est ouverte avec votre demande déjà remplie. Il ne reste qu&apos;à appuyer sur « Envoyer ».
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold uppercase tracking-[0.14em]">
+            <a href={mailto} className="text-brand underline">Ouvrir mon courriel</a>
+            <a href={telHref(site.phone)} className="text-ink underline">Ou appelez le {site.phone}</a>
+          </div>
+        </div>
+      )}
 
       {status === "error" && (
         <div role="alert" className="border-l-4 border-brand bg-brand/5 p-4 text-sm text-ink">

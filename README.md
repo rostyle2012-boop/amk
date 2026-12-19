@@ -70,7 +70,7 @@ Les demandes sont envoyées à `groupeamk@hotmail.com` par l'API de **Resend** (
 > Pour tester avant d'avoir vérifié le domaine, laissez `RESEND_FROM` vide : l'expéditeur de test `onboarding@resend.dev` est utilisé, mais Resend n'envoie alors qu'à l'adresse du compte Resend lui-même.
 > Pensez à vérifier le dossier « Courrier indésirable » de Hotmail lors des premiers envois.
 
-Sans clé configurée, le formulaire affiche un message invitant le visiteur à écrire directement à l'adresse courriel.
+Tant qu'aucune clé n'est configurée, le formulaire ouvre l'application de courriel du visiteur avec un courriel déjà rempli, adressé à `groupeamk@hotmail.com` (il n'a qu'à appuyer sur « Envoyer ») : aucune demande n'est perdue.
 
 ## 4. Google Analytics 4
 
