@@ -51,7 +51,7 @@ export async function POST(request: Request) {
   if (errors.length) return Response.json({ error: `Champs à vérifier : ${errors.join(", ")}` }, { status: 422 });
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL || "groupeamk@hotmail.com";
+  const to = process.env.CONTACT_TO_EMAIL || "info@groupeamk.ca";
   const from = process.env.RESEND_FROM || "Site Web Groupe AMK <onboarding@resend.dev>";
 
   if (!apiKey) {

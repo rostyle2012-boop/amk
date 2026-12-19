@@ -55,7 +55,7 @@ Pour un comparateur avant/après à curseur, ajoutez deux photos prises **du mê
 
 ## 3. Formulaire de soumission (Resend)
 
-Les demandes sont envoyées à `groupeamk@hotmail.com` par l'API de **Resend** (forfait gratuit suffisant pour un site vitrine). Le client peut répondre directement : l'adresse « Répondre à » est celle du client.
+Les demandes sont envoyées à `info@groupeamk.ca` (redirigée vers `groupeamk@hotmail.com`) par l'API de **Resend** (forfait gratuit suffisant pour un site vitrine). Le client peut répondre directement : l'adresse « Répondre à » est celle du client.
 
 1. Créez un compte sur https://resend.com.
 2. **Domains → Add domain → `groupeamk.ca`**, puis ajoutez chez votre registraire de domaine les enregistrements DNS indiqués par Resend (SPF/DKIM). Attendez la vérification.
@@ -64,13 +64,13 @@ Les demandes sont envoyées à `groupeamk@hotmail.com` par l'API de **Resend** (
    ```
    RESEND_API_KEY=re_xxxxxxxx
    RESEND_FROM="Site Web Groupe AMK <soumissions@groupeamk.ca>"
-   CONTACT_TO_EMAIL=groupeamk@hotmail.com
+   CONTACT_TO_EMAIL=info@groupeamk.ca
    ```
 
 > Pour tester avant d'avoir vérifié le domaine, laissez `RESEND_FROM` vide : l'expéditeur de test `onboarding@resend.dev` est utilisé, mais Resend n'envoie alors qu'à l'adresse du compte Resend lui-même.
 > Pensez à vérifier le dossier « Courrier indésirable » de Hotmail lors des premiers envois.
 
-Tant qu'aucune clé n'est configurée, le formulaire ouvre l'application de courriel du visiteur avec un courriel déjà rempli, adressé à `groupeamk@hotmail.com` (il n'a qu'à appuyer sur « Envoyer ») : aucune demande n'est perdue.
+Tant qu'aucune clé n'est configurée, le formulaire ouvre l'application de courriel du visiteur avec un courriel déjà rempli, adressé à `info@groupeamk.ca` (il n'a qu'à appuyer sur « Envoyer ») : aucune demande n'est perdue.
 
 ## 4. Google Analytics 4
 
@@ -101,7 +101,7 @@ Vercel est l'hébergeur conçu par les créateurs de Next.js ; tout fonctionne s
 1. **Google Search Console** (https://search.google.com/search-console) : ajoutez la propriété de domaine `groupeamk.ca`, puis soumettez `https://groupeamk.ca/sitemap.xml`.
 2. **Fiche Google Business Profile** : c'est le facteur n° 1 pour apparaître dans « entrepreneur général près de moi » et sur Google Maps. Utilisez exactement le même nom, téléphone et site Web que sur le site, choisissez la catégorie « Entrepreneur général » et définissez la zone desservie (Laurentides).
 3. Ajoutez régulièrement de nouveaux projets à la galerie avec des titres incluant la ville (ex. « Cuisine sur mesure — Blainville »).
-4. Optionnel : un courriel sur votre domaine (ex. `info@groupeamk.ca`) inspire davantage confiance qu'une adresse Hotmail.
+4. Courriel sur le domaine : `info@groupeamk.ca` (soumissions), `payable@groupeamk.ca` (paiements) et `alex@groupeamk.ca` sont redirigées gratuitement vers `groupeamk@hotmail.com` par Forward Email. Réglages DNS chez Vercel : MX `mx1.forwardemail.net` (10) et `mx2.forwardemail.net` (20), TXT `forward-email=info:groupeamk@hotmail.com,payable:groupeamk@hotmail.com,alex:groupeamk@hotmail.com` et TXT SPF `v=spf1 a include:spf.forwardemail.net -all`. Pour ajouter une adresse, ajoutez `,nom:groupeamk@hotmail.com` à la fin du TXT `forward-email`. Les réponses partent de la boîte Hotmail.
 
 ## Structure du projet
 

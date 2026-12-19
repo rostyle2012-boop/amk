@@ -9,7 +9,7 @@ export const site = {
   description:
     "Groupe AMK, entrepreneur général licencié RBQ dans les Laurentides : construction neuve, rénovation résidentielle et commerciale, agrandissement et gestion de projets clé en main.",
   url: "https://groupeamk.ca",
-  email: "groupeamk@hotmail.com",
+  email: "info@groupeamk.ca",
   /**
    * Téléphone : laissez vide pour masquer les boutons d'appel.
    * Format d'affichage : "450 555-1234" — le lien tel: est généré automatiquement.

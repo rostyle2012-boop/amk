@@ -9,7 +9,7 @@ import { site, telHref } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact — Demande de soumission",
   description:
-    "Demandez une soumission à Groupe AMK pour votre projet de construction ou de rénovation dans les Laurentides. Appelez au 514 589-5594 ou écrivez à groupeamk@hotmail.com.",
+    "Demandez une soumission à Groupe AMK pour votre projet de construction ou de rénovation dans les Laurentides. Appelez au 514 589-5594 ou écrivez à info@groupeamk.ca.",
   alternates: { canonical: "/contact" },
 };
 
